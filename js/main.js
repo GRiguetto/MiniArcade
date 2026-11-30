@@ -35,6 +35,13 @@ const JOGOS = [
     desc: "Quebre os tijolos. Pegue power-ups.",
     iniciar: iniciarBreakout,
   },
+  {
+    id: "campominado",
+    nome: "CAMPO MINADO",
+    icone: sprite("campominado", 6),
+    desc: "Abra as casas. Fuja das minas.",
+    iniciar: iniciarCampoMinado,
+  },
 ];
 
 const $ = (sel) => document.querySelector(sel);

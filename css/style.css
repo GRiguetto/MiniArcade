@@ -347,7 +347,6 @@ footer {
   text-align: center;
 }
 
-
 /* ===== 5c. JOGO DA MEMÓRIA ===== */
 .mesa {
   display: flex;
@@ -422,5 +421,72 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .miolo {
     transition: none;
+  }
+}
+
+/* ===== 5d. CAMPO MINADO ===== */
+.campo {
+  display: grid;
+  gap: 3px;
+  background: var(--ink);
+  --fs: 14px;
+}
+.mc {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  font-size: var(--fs);
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+}
+.mc:hover {
+  outline: 3px solid var(--accent2);
+  outline-offset: -3px;
+}
+.mc.aberta {
+  background: var(--screen);
+  box-shadow: none;
+  cursor: default;
+}
+.mc.aberta:hover {
+  outline: none;
+}
+.mc .sprite {
+  width: 60%;
+  height: auto;
+  margin: 0;
+}
+.mc.explodiu {
+  background: var(--accent2);
+}
+.mc.errada {
+  outline: 3px solid var(--accent2);
+  outline-offset: -3px;
+  opacity: 0.6;
+}
+.mc.n1,
+.mc.n4,
+.mc.n7 {
+  color: var(--accent);
+}
+.mc.n2,
+.mc.n5,
+.mc.n8 {
+  color: var(--accent2);
+}
+.mc.n3,
+.mc.n6 {
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .mc {
+    font-size: calc(var(--fs) * 0.75);
   }
 }
