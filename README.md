@@ -11,15 +11,15 @@
 
 ## Jogos
 
-|  | Jogo | Como jogar | Arquivo | O que ele ensinou |
-|:-:|---|---|---|---|
-| <img src="assets/cobrinha.svg" width="72" alt="Cobrinha"> | **Cobrinha** | Setas ou WASD · deslizar o dedo · D-pad | [`cobrinha.js`](js/games/cobrinha.js) | Grade, loop com `setTimeout`, fila de comandos, recorde no `localStorage` |
-| <img src="assets/pong.svg" width="72" alt="Pong"> | **Pong** | Setas ou W/S · arrastar o dedo · ▲ ▼ | [`pong.js`](js/games/pong.js) | Loop com `requestAnimationFrame`, tempo delta, colisão, IA simples |
-| <img src="assets/velha.svg" width="72" alt="Jogo da Velha"> | **Jogo da Velha** | Clique ou toque nas casas · 3 níveis · alterna quem começa | [`velha.js`](js/games/velha.js) | Recursão, minimax com poda alfa-beta, árvore de decisão, IA imbatível × IA que erra de propósito |
-| <img src="assets/memoria.svg" width="72" alt="Memória"> | **Memória** | Clique ou toque nas cartas · 7 pares | [`memoria.js`](js/games/memoria.js) | Virar carta em 3D com CSS, sprites de cartas, comparar pares, estado do tabuleiro |
-| <img src="assets/breakout.svg" width="72" alt="Breakout"> | **Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
-| <img src="assets/campominado.svg" width="72" alt="Campo Minado"> | **Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
-| <img src="assets/em-breve.svg" width="72" alt="Em breve"> | _Próximo jogo_ | — | — | — |
+| Jogo | Como jogar | Arquivo | O que ele ensinou |
+|:-:|---|---|---|
+| <img src="assets/cobrinha.svg" width="88" alt="Cobrinha"><br>**Cobrinha** | Setas ou WASD · deslizar o dedo · D-pad | [`cobrinha.js`](js/games/cobrinha.js) | Grade, loop com `setTimeout`, fila de comandos, recorde no `localStorage` |
+| <img src="assets/pong.svg" width="88" alt="Pong"><br>**Pong** | Setas ou W/S · arrastar o dedo · ▲ ▼ | [`pong.js`](js/games/pong.js) | Loop com `requestAnimationFrame`, tempo delta, colisão, IA simples |
+| <img src="assets/velha.svg" width="88" alt="Jogo da Velha"><br>**Jogo da Velha** | Clique ou toque nas casas · 3 níveis · alterna quem começa | [`velha.js`](js/games/velha.js) | Recursão, minimax com poda alfa-beta, árvore de decisão, IA imbatível × IA que erra de propósito |
+| <img src="assets/memoria.svg" width="88" alt="Memória"><br>**Memória** | Clique ou toque nas cartas · 7 pares | [`memoria.js`](js/games/memoria.js) | Virar carta em 3D com CSS, sprites de cartas, comparar pares, estado do tabuleiro |
+| <img src="assets/breakout.svg" width="88" alt="Breakout"><br>**Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
+| <img src="assets/campominado.svg" width="88" alt="Campo Minado"><br>**Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
+| <img src="assets/em-breve.svg" width="88" alt="Em breve"><br>_Próximo jogo_ | — | — | — |
 
 ### Power-ups do Breakout
 
