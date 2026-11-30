@@ -18,6 +18,7 @@
 | <img src="assets/velha.svg" width="72" alt="Jogo da Velha"> | **Jogo da Velha** | Clique ou toque nas casas · 3 níveis · alterna quem começa | [`velha.js`](js/games/velha.js) | Recursão, minimax com poda alfa-beta, árvore de decisão, IA imbatível × IA que erra de propósito |
 | <img src="assets/memoria.svg" width="72" alt="Memória"> | **Memória** | Clique ou toque nas cartas · 7 pares | [`memoria.js`](js/games/memoria.js) | Virar carta em 3D com CSS, sprites de cartas, comparar pares, estado do tabuleiro |
 | <img src="assets/breakout.svg" width="72" alt="Breakout"> | **Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
+| <img src="assets/campominado.svg" width="72" alt="Campo Minado"> | **Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
 | <img src="assets/em-breve.svg" width="72" alt="Em breve"> | _Próximo jogo_ | — | — | — |
 
 ### Power-ups do Breakout
@@ -66,8 +67,9 @@ mini-arcade/
         ├── cobrinha.js   # iniciarCobrinha(palco)
         ├── pong.js       # iniciarPong(palco)
         ├── velha.js      # iniciarVelha(palco) + IA minimax
-        ├── memoria.js    # iniciarMemoria(palco) + Sprites
-        └── breakout.js   # iniciarBreakout(palco) + power-ups
+        ├── memoria.js    # iniciarMemoria(palco)
+        ├── breakout.js   # iniciarBreakout(palco) + power-ups
+        └── campominado.js # iniciarCampoMinado(palco) + flood fill
 ```
 
 ## Como é construído
@@ -171,7 +173,7 @@ A ordem é livre; o que eu estiver com vontade de aprender no momento.
 - [x] Jogo da Velha (com IA minimax)
 - [x] Memória (7 pares)
 - [x] Breakout (com power-ups)
-- [ ] Campo Minado
+- [x] Campo Minado
 - [ ] 2048
 - [ ] Flappy
 - [ ] Dino Runner
@@ -198,6 +200,11 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Power-ups: objetos que caem, efeitos com temporizador em segundos e várias bolas ao mesmo tempo num array
 - Gerar fases por código: linhas a mais, tijolos duros e buracos na parede conforme o número da fase
 
+- _Flood fill_: abrir uma casa vazia e espalhar pelos vizinhos usando uma pilha em vez de recursão
+- Gerar o tabuleiro só no primeiro clique, para o jogador nunca perder de cara
+- Contar vizinhos numa grade (os 8 em volta, cuidando das bordas)
+- Guardar recordes por nível num objeto JSON no `localStorage`
+
 **JavaScript**
 - Funções que guardam estado (closures) e devolvem uma função de limpeza
 - Por que remover `addEventListener` ao sair de uma tela
@@ -219,7 +226,6 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Delegação de eventos: um único listener no tabuleiro e `closest()` para descobrir a casa clicada
 
 **Para aprender nos próximos jogos**
-- _Flood fill_ (Campo Minado)
 - Rotação de matrizes e detecção de linhas (Tetris)
 - Animação por quadros de sprite (Space Invaders)
 - _(adicione aqui o que cada jogo novo te ensinar)_
@@ -234,8 +240,6 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Breakout: fases desenhadas em texto, como os sprites (um caractere por tijolo)
 - Breakout: power-up de laser e tijolos indestrutíveis
 - Publicar com GitHub Pages
-
-  
 
 ---
 
