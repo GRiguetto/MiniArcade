@@ -42,6 +42,13 @@ const JOGOS = [
     desc: "Abra as casas. Fuja das minas.",
     iniciar: iniciarCampoMinado,
   },
+  {
+    id: "2048",
+    nome: "2048",
+    icone: sprite("2048", 6),
+    desc: "Junte os números até 2048.",
+    iniciar: iniciar2048,
+  },
 ];
 
 const $ = (sel) => document.querySelector(sel);

@@ -1,4 +1,7 @@
-
+/* ===== SPRITES PIXEL ART =====
+   Cada sprite é uma lista de linhas: cada caractere é um pixel.
+   "." = vazio · "#" = cor principal · "x" = cor de destaque (língua da cobra)
+   Para criar um sprite novo, é só desenhar com caracteres aqui. */
 const SPRITES = {
   cobra: [
     "................",
@@ -311,6 +314,19 @@ const SPRITES = {
     "###.###.###.",
     "###.###.###.",
     "............",
+  ],
+  2048: [
+    "......##.xx",
+    "......##.xx",
+    "...........",
+    "...##.xx.##",
+    "...##.xx.##",
+    "...........",
+    "##.xx.##...",
+    "##.xx.##...",
+    "...........",
+    "xx.##......",
+    "xx.##......",
   ],
   breakout: [
     "............",

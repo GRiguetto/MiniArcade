@@ -490,3 +490,132 @@ footer {
     font-size: calc(var(--fs) * 0.75);
   }
 }
+
+/* ===== 5e. 2048 ===== */
+.g2048 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 6px;
+  background: var(--ink);
+  touch-action: none;
+}
+.g2048 .c {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--screen);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+}
+.g2048 .c.d3 {
+  font-size: 20px;
+}
+.g2048 .c.d4 {
+  font-size: 15px;
+}
+.g2048 .c.d5 {
+  font-size: 12px;
+}
+@media (max-width: 480px) {
+  .g2048 .c {
+    font-size: 20px;
+  }
+  .g2048 .c.d3 {
+    font-size: 15px;
+  }
+  .g2048 .c.d4 {
+    font-size: 11px;
+  }
+  .g2048 .c.d5 {
+    font-size: 9px;
+  }
+}
+/* cores por valor: só variáveis do tema (sem color-mix, que navegador antigo não entende) */
+.g2048 .t2 {
+  background: var(--panel);
+  color: var(--ink);
+}
+.g2048 .t4 {
+  background: var(--muted);
+  color: var(--screen);
+}
+.g2048 .t8 {
+  background: var(--accent2);
+  color: var(--screen);
+}
+.g2048 .t16 {
+  background: var(--accent);
+  color: var(--screen);
+}
+.g2048 .t32 {
+  background: var(--accent2);
+  color: var(--screen);
+  outline: 4px solid var(--accent);
+  outline-offset: -4px;
+}
+.g2048 .t64 {
+  background: var(--accent);
+  color: var(--screen);
+  outline: 4px solid var(--accent2);
+  outline-offset: -4px;
+}
+.g2048 .t128 {
+  background: var(--ink);
+  color: var(--screen);
+  outline: 4px solid var(--accent);
+  outline-offset: -4px;
+}
+.g2048 .t256 {
+  background: var(--ink);
+  color: var(--screen);
+  outline: 4px solid var(--accent2);
+  outline-offset: -4px;
+}
+.g2048 .t512 {
+  background: var(--accent2);
+  color: var(--screen);
+  outline: 4px solid var(--ink);
+  outline-offset: -4px;
+}
+.g2048 .t1024 {
+  background: var(--accent);
+  color: var(--screen);
+  outline: 4px solid var(--ink);
+  outline-offset: -4px;
+}
+.g2048 .t2048,
+.g2048 .tmax {
+  background: var(--accent);
+  color: var(--screen);
+  outline: 4px solid var(--accent2);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 8px var(--ink);
+}
+.g2048 .novo {
+  animation: surgir 0.18s steps(3);
+}
+.g2048 .fusao {
+  animation: fundir 0.18s steps(3);
+}
+@keyframes surgir {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes fundir {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g2048 .novo,
+  .g2048 .fusao {
+    animation: none;
+  }
+}
