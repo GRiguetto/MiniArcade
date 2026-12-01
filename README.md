@@ -19,6 +19,7 @@
 | <img src="assets/memoria.svg" width="88" alt="Memória"><br>**Memória** | Clique ou toque nas cartas · 7 pares | [`memoria.js`](js/games/memoria.js) | Virar carta em 3D com CSS, sprites de cartas, comparar pares, estado do tabuleiro |
 | <img src="assets/breakout.svg" width="88" alt="Breakout"><br>**Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
 | <img src="assets/campominado.svg" width="88" alt="Campo Minado"><br>**Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
+| <img src="assets/2048.svg" width="88" alt="2048"><br>**2048** | Setas ou WASD · deslizar o dedo · D-pad | [`2048.js`](js/games/2048.js) | Deslizar e fundir uma linha, uma função só para as 4 direções, peça nova em casa vazia, fim de jogo por falta de jogadas |
 | <img src="assets/em-breve.svg" width="88" alt="Em breve"><br>_Próximo jogo_ | — | — | — |
 
 ### Power-ups do Breakout
@@ -69,7 +70,8 @@ mini-arcade/
         ├── velha.js      # iniciarVelha(palco) + IA minimax
         ├── memoria.js    # iniciarMemoria(palco)
         ├── breakout.js   # iniciarBreakout(palco) + power-ups
-        └── campominado.js # iniciarCampoMinado(palco) + flood fill
+        ├── campominado.js # iniciarCampoMinado(palco) + flood fill
+        └── 2048.js       # iniciar2048(palco)
 ```
 
 ## Como é construído
@@ -174,7 +176,7 @@ A ordem é livre; o que eu estiver com vontade de aprender no momento.
 - [x] Memória (7 pares)
 - [x] Breakout (com power-ups)
 - [x] Campo Minado
-- [ ] 2048
+- [x] 2048
 - [ ] Flappy
 - [ ] Dino Runner
 - [ ] Space Invaders
@@ -204,6 +206,9 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Gerar o tabuleiro só no primeiro clique, para o jogador nunca perder de cara
 - Contar vizinhos numa grade (os 8 em volta, cuidando das bordas)
 - Guardar recordes por nível num objeto JSON no `localStorage`
+- Deslizar e fundir uma linha: tirar os zeros, juntar pares iguais (cada peça só funde uma vez) e completar com zeros
+- Ordenar os índices de cada linha pela direção do movimento, para uma única função servir às 4 direções (sem rotacionar a matriz)
+- Detectar fim de jogo: tabuleiro cheio e nenhum vizinho igual
 
 **JavaScript**
 - Funções que guardam estado (closures) e devolvem uma função de limpeza
@@ -226,7 +231,7 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Delegação de eventos: um único listener no tabuleiro e `closest()` para descobrir a casa clicada
 
 **Para aprender nos próximos jogos**
-- Rotação de matrizes e detecção de linhas (Tetris)
+- Rotação de matrizes e detecção de linhas completas (Tetris)
 - Animação por quadros de sprite (Space Invaders)
 - _(adicione aqui o que cada jogo novo te ensinar)_
 
