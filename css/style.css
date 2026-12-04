@@ -619,3 +619,9 @@ footer {
     animation: none;
   }
 }
+
+/* ===== 5f. FLAPPY ===== */
+.moldura-v {
+  max-width: 340px;
+  margin: 0 auto;
+}
