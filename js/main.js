@@ -49,6 +49,13 @@ const JOGOS = [
     desc: "Junte os números até 2048.",
     iniciar: iniciar2048,
   },
+  {
+    id: "flappy",
+    nome: "FLAPPY",
+    icone: sprite("flappy", 6),
+    desc: "Voe, pegue moedas e power-ups.",
+    iniciar: iniciarFlappy,
+  },
 ];
 
 const $ = (sel) => document.querySelector(sel);
@@ -114,7 +121,7 @@ $("#tema").addEventListener("click", () => {
     localStorage.setItem("arcade:tema", novo);
   } catch (e) {}
   atualizarBotaoTema();
-  document.dispatchEvent(new Event("tema")); // avisa os jogos para redesenhar com as cores novas
+  document.dispatchEvent(new Event("tema")); 
 });
 atualizarBotaoTema();
 
