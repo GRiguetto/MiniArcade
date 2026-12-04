@@ -20,7 +20,24 @@
 | <img src="assets/breakout.svg" width="88" alt="Breakout"><br>**Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
 | <img src="assets/campominado.svg" width="88" alt="Campo Minado"><br>**Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
 | <img src="assets/2048.svg" width="88" alt="2048"><br>**2048** | Setas ou WASD · deslizar o dedo · D-pad | [`2048.js`](js/games/2048.js) | Deslizar e fundir uma linha, uma função só para as 4 direções, peça nova em casa vazia, fim de jogo por falta de jogadas |
+| <img src="assets/flappy.svg" width="88" alt="Flappy"><br>**Flappy** | Espaço, ↑ ou W · tocar na tela · P pausa | [`flappy.js`](js/games/flappy.js) | Gravidade e pulo com tempo delta, canos gerados por código, colisão círculo × retângulo, parallax, ciclo dia/noite, power-ups com temporizador, câmera lenta |
 | <img src="assets/em-breve.svg" width="88" alt="Em breve"><br>_Próximo jogo_ | — | — | — |
+
+### Extras do Flappy
+
+Além do jogo base, o Flappy tem:
+
+| Extra | O que faz |
+|:-:|---|
+| **Moeda** | +2 pontos; as moedas da partida aparecem no placar |
+| **E** | Escudo: absorve uma batida (cano ou chão) e dá 1,2 s de invulnerabilidade |
+| **L** | Lento: o mundo anda a 70% da velocidade por 6 s |
+| **M** | Mini: o passarinho encolhe e o espaço de colisão também, por 8 s |
+| **Cano colorido** | A partir do 6º cano, alguns sobem e descem (têm outra cor) |
+| **Dia e noite** | A cada 10 pontos o céu alterna entre sol/nuvens e lua/estrelas |
+| **Medalhas** | Bronze (10), prata (20), ouro (30) e platina (50) na tela final |
+
+O vão entre os canos encolhe e a velocidade aumenta conforme você avança. O jogo pausa sozinho ao trocar de aba.
 
 ### Power-ups do Breakout
 
@@ -71,7 +88,8 @@ mini-arcade/
         ├── memoria.js    # iniciarMemoria(palco)
         ├── breakout.js   # iniciarBreakout(palco) + power-ups
         ├── campominado.js # iniciarCampoMinado(palco) + flood fill
-        └── 2048.js       # iniciar2048(palco)
+        ├── 2048.js       # iniciar2048(palco)
+        └── flappy.js     # iniciarFlappy(palco) + power-ups
 ```
 
 ## Como é construído
@@ -177,7 +195,7 @@ A ordem é livre; o que eu estiver com vontade de aprender no momento.
 - [x] Breakout (com power-ups)
 - [x] Campo Minado
 - [x] 2048
-- [ ] Flappy
+- [x] Flappy
 - [ ] Dino Runner
 - [ ] Space Invaders
 - [ ] Tetris
@@ -209,6 +227,11 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Deslizar e fundir uma linha: tirar os zeros, juntar pares iguais (cada peça só funde uma vez) e completar com zeros
 - Ordenar os índices de cada linha pela direção do movimento, para uma única função servir às 4 direções (sem rotacionar a matriz)
 - Detectar fim de jogo: tabuleiro cheio e nenhum vizinho igual
+- Gravidade e pulo: velocidade vertical que cresce a cada quadro, e o pulo troca a velocidade por um valor negativo
+- Parallax: camadas de fundo andando em velocidades diferentes para dar profundidade
+- Suavizar uma transição (dia ↔ noite) aproximando um valor do alvo a cada quadro
+- Pausar sozinho com o evento `visibilitychange`
+- Garantir que o próximo vão seja alcançável limitando a diferença de altura entre canos seguidos
 
 **JavaScript**
 - Funções que guardam estado (closures) e devolvem uma função de limpeza
