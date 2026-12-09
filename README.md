@@ -1,3 +1,5 @@
+<!-- Adicionar dino runner no read.me -->
+
 <p align="center">
   <img src="assets/banner.svg" alt="Mini Arcade" width="100%">
 </p>
