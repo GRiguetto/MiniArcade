@@ -56,6 +56,15 @@ const JOGOS = [
     desc: "Voe, pegue moedas e power-ups.",
     iniciar: iniciarFlappy,
   },
+  {
+    id: "dino",
+    nome: "DINO",
+    icone: sprite("flappy", 6),
+    desc: "Voe, pegue moedas e power-ups.",
+    iniciar: iniciarDino,
+  },
+
+
 ];
 
 const $ = (sel) => document.querySelector(sel);
