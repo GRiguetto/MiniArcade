@@ -59,14 +59,14 @@ const JOGOS = [
   {
     id: "dino",
     nome: "DINO",
-    icone: sprite("flappy", 6),
+    icone: sprite("dinoA", 6),
     desc: "Voe, pegue moedas e power-ups.",
     iniciar: iniciarDino,
   },
   {
     id: "invaders",
     nome: "INVADERS",
-    icone: sprite("invaders", 6),
+    icone: sprite("invasorB1", 6),
     desc: "Defenda a Terra dos invasores.",
     iniciar: iniciarInvaders,
   },
