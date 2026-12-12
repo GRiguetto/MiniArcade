@@ -63,6 +63,14 @@ const JOGOS = [
     desc: "Voe, pegue moedas e power-ups.",
     iniciar: iniciarDino,
   },
+  {
+    id: "invaders",
+    nome: "INVADERS",
+    icone: sprite("invaders", 6),
+    desc: "Defenda a Terra dos invasores.",
+    iniciar: iniciarInvaders,
+  },
+  
 
 
 ];
