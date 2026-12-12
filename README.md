@@ -304,3 +304,5 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 <p align="center">
   <sub>Feito com HTML, CSS e JavaScript · © 2026 Mini Arcade</sub>
 </p>
+
+<!-- teste -->
