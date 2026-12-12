@@ -1,5 +1,3 @@
-<!-- Adicionar dino runner no read.me -->
-
 <p align="center">
   <img src="assets/banner.svg" alt="Mini Arcade" width="100%">
 </p>
@@ -22,24 +20,10 @@
 | <img src="assets/breakout.svg" width="88" alt="Breakout"><br>**Breakout** | Setas ou A/D · arrastar o dedo · ◀ ● ▶ · Espaço lança e pausa | [`breakout.js`](js/games/breakout.js) | Colisão círculo × retângulo, subpassos contra o "efeito túnel", fases geradas por código, power-ups com temporizador, várias bolas |
 | <img src="assets/campominado.svg" width="88" alt="Campo Minado"><br>**Campo Minado** | Clique ou toque · botão direito ou modo ⚑ para bandeira · 3 níveis | [`campominado.js`](js/games/campominado.js) | _Flood fill_ com pilha, minas sorteadas só no 1º clique, contagem de vizinhas, cronômetro e recorde por nível |
 | <img src="assets/2048.svg" width="88" alt="2048"><br>**2048** | Setas ou WASD · deslizar o dedo · D-pad | [`2048.js`](js/games/2048.js) | Deslizar e fundir uma linha, uma função só para as 4 direções, peça nova em casa vazia, fim de jogo por falta de jogadas |
-| <img src="assets/flappy.svg" width="88" alt="Flappy"><br>**Flappy** | Espaço, ↑ ou W · tocar na tela · P pausa | [`flappy.js`](js/games/flappy.js) | Gravidade e pulo com tempo delta, canos gerados por código, colisão círculo × retângulo, parallax, ciclo dia/noite, power-ups com temporizador, câmera lenta |
+| <img src="assets/flappy.svg" width="88" alt="Flappy"><br>**Flappy** | Espaço, ↑ ou toque para bater as asas | [`flappy.js`](js/games/flappy.js) | Gravidade e impulso (a velocidade vertical muda a cada quadro), obstáculos gerados por código, moedas e power-ups |
+| <img src="assets/dino.svg" width="88" alt="Dino Runner"><br>**Dino Runner** | Espaço ou ↑ pula (segure = mais alto) · ↓ agacha · toque na tela, ou botões PULAR e AGACHAR · P pausa · L loja · C continua | [`dino.js`](js/games/dino.js) | Colisão com caixa menor que o sprite, obstáculos em 3 alturas, buracos, dia e noite pela pontuação, pulo variável, loja de upgrades salva no `localStorage` |
+| <img src="assets/invaders.svg" width="88" alt="Space Invaders"><br>**Space Invaders** | Setas ou A/D movem · Espaço atira · arrastar o dedo ou ◀ FOGO ▶ · P pausa | [`invaders.js`](js/games/invaders.js) | Sprites com 2 quadros de animação, formação que acelera, bunkers que se desgastam célula a célula, tiros em subpassos, cache de sprites no canvas |
 | <img src="assets/em-breve.svg" width="88" alt="Em breve"><br>_Próximo jogo_ | — | — | — |
-
-### Extras do Flappy
-
-Além do jogo base, o Flappy tem:
-
-| Extra | O que faz |
-|:-:|---|
-| **Moeda** | +2 pontos; as moedas da partida aparecem no placar |
-| **E** | Escudo: absorve uma batida (cano ou chão) e dá 1,2 s de invulnerabilidade |
-| **L** | Lento: o mundo anda a 70% da velocidade por 6 s |
-| **M** | Mini: o passarinho encolhe e o espaço de colisão também, por 8 s |
-| **Cano colorido** | A partir do 6º cano, alguns sobem e descem (têm outra cor) |
-| **Dia e noite** | A cada 10 pontos o céu alterna entre sol/nuvens e lua/estrelas |
-| **Medalhas** | Bronze (10), prata (20), ouro (30) e platina (50) na tela final |
-
-O vão entre os canos encolhe e a velocidade aumenta conforme você avança. O jogo pausa sozinho ao trocar de aba.
 
 ### Power-ups do Breakout
 
@@ -54,6 +38,40 @@ Cada tijolo destruído tem 22% de chance de soltar uma cápsula. Pegue com a raq
 | **V** | Vida | +1 vida (máximo 5), o mais raro |
 
 Tijolos com moldura aguentam 2 batidas. Limpar a fase vale +100 pontos, e a próxima vem com mais linhas e bola mais rápida.
+
+### Dino Runner: itens e loja
+
+Cápsulas aparecem depois de alguns obstáculos. Pegue encostando nelas.
+
+| Letra | Nome | Efeito |
+|:-:|---|---|
+| **E** | Escudo | Absorve uma batida (guarda até 3) |
+| **T** | Turbo | 4 s correndo mais rápido, atravessando e destruindo obstáculos |
+| **B** | Bomba | Destrói todos os obstáculos que estão na tela |
+
+Os **ossos** pegos na corrida ficam salvos e compram upgrades na **Loja** (tecla L ou botão LOJA, antes de começar ou depois de perder). Se perder, dá para **continuar** uma vez por corrida por 10 ossos (tecla C).
+
+| Upgrade | Níveis | Custo por nível (ossos) | Efeito |
+|---|:-:|---|---|
+| Pulo alto | 3 | 8 · 16 · 28 | +6% de altura por nível |
+| Escudo inicial | 2 | 15 · 30 | Começa a corrida com escudo |
+| Ímã de ossos | 3 | 6 · 12 · 20 | Puxa os ossos de mais longe |
+| Pulo duplo | 1 | 40 | Um pulo extra no ar |
+| Reflexo | 3 | 10 · 20 · 30 | O jogo acelera mais devagar |
+| Ossos em dobro | 1 | 50 | Cada osso vale 2 |
+
+A cada 300 pontos o jogo alterna entre dia e noite; à noite caem meteoros, e a partir de 120 pontos aparecem buracos no chão.
+
+### Space Invaders: pontos
+
+| Invasor | Pontos |
+|:-:|:-:|
+| Lula (fileira de cima) | 30 |
+| Caranguejo (2 fileiras do meio) | 20 |
+| Polvo (2 fileiras de baixo) | 10 |
+| OVNI (passa por cima de vez em quando) | 50, 100, 150 ou 300 |
+
+Você tem 3 vidas e ganha uma extra a cada 1500 pontos (máximo 5). Só existe um tiro seu na tela por vez. Se a formação chegar até a sua altura, o jogo acaba na hora. A cada onda os invasores começam mais baixo, andam mais rápido e atiram mais.
 
 <!-- NOVO JOGO: copie uma linha da tabela acima, troque o ícone (assets/), o nome, os controles, o arquivo e o aprendizado. -->
 
@@ -91,7 +109,9 @@ mini-arcade/
         ├── breakout.js   # iniciarBreakout(palco) + power-ups
         ├── campominado.js # iniciarCampoMinado(palco) + flood fill
         ├── 2048.js       # iniciar2048(palco)
-        └── flappy.js     # iniciarFlappy(palco) + power-ups
+        ├── flappy.js     # iniciarFlappy(palco)
+        ├── dino.js       # iniciarDino(palco) + itens e loja
+        └── invaders.js   # iniciarInvaders(palco) + bunkers destrutíveis
 ```
 
 ## Como é construído
@@ -183,7 +203,7 @@ Todas as cores vivem em variáveis CSS (`--accent`, `--screen`, `--food`...) no 
 - [ ] Funciona com teclado **e** com toque
 - [ ] Usa `cor("--accent")` e companhia, nada de cores fixas
 - [ ] Redesenha no evento `tema` (ou desenha todo quadro)
-- [ ] Pausa e reinicia com **Espaço**
+- [ ] Pausa com **P** (o Espaço pode estar ocupado: pular, atirar...) e reinicia sem recarregar a página
 - [ ] Guarda o recorde em `localStorage` com a chave `arcade:<id>`
 
 ## Roadmap
@@ -198,8 +218,8 @@ A ordem é livre; o que eu estiver com vontade de aprender no momento.
 - [x] Campo Minado
 - [x] 2048
 - [x] Flappy
-- [ ] Dino Runner
-- [ ] Space Invaders
+- [x] Dino Runner
+- [x] Space Invaders (com bunkers e ondas)
 - [ ] Tetris
 - [ ] ...
 
@@ -229,11 +249,16 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Deslizar e fundir uma linha: tirar os zeros, juntar pares iguais (cada peça só funde uma vez) e completar com zeros
 - Ordenar os índices de cada linha pela direção do movimento, para uma única função servir às 4 direções (sem rotacionar a matriz)
 - Detectar fim de jogo: tabuleiro cheio e nenhum vizinho igual
-- Gravidade e pulo: velocidade vertical que cresce a cada quadro, e o pulo troca a velocidade por um valor negativo
-- Parallax: camadas de fundo andando em velocidades diferentes para dar profundidade
-- Suavizar uma transição (dia ↔ noite) aproximando um valor do alvo a cada quadro
-- Pausar sozinho com o evento `visibilitychange`
-- Garantir que o próximo vão seja alcançável limitando a diferença de altura entre canos seguidos
+- Gravidade e impulso: a velocidade vertical aumenta a cada quadro e é trocada quando o jogador toca (Flappy e o pulo do Dino)
+- Colisão "justa": a caixa de colisão é menor que o sprite, e muda quando o dinossauro agacha
+- Pulo variável (segurar o botão = pulo mais alto) e _buffer_ de pulo (aperto um pouco antes de tocar o chão ainda vale)
+- Dificuldade pela pontuação e ciclo dia/noite com transição suave (interpolação entre dois valores)
+- Economia do jogo: moeda (ossos) e upgrades que continuam entre partidas, salvos como JSON no `localStorage`
+- Animação por quadros de sprite: cada invasor tem 2 desenhos que alternam a cada passo da formação
+- Formação que acelera: o intervalo entre os passos depende de quantos invasores ainda estão vivos
+- Bunkers destrutíveis: uma grade de células onde o tiro apaga um círculo com borda irregular, e os invasores também comem o bunker quando chegam nele
+- Só o invasor mais baixo de cada coluna pode atirar, e às vezes ele mira na nave
+- Tiros em subpassos de 2 px (o mesmo truque do Breakout) para nada ser atravessado
 
 **JavaScript**
 - Funções que guardam estado (closures) e devolvem uma função de limpeza
@@ -254,10 +279,11 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Reaproveitar o gerador de sprites para as cartas (K, Q, J, Coringa, A, 2 e 3)
 - Som sem arquivos de áudio, só com Web Audio
 - Delegação de eventos: um único listener no tabuleiro e `closest()` para descobrir a casa clicada
+- Pausar quando a aba some (`visibilitychange`) e soltar as teclas quando a janela perde o foco (`blur`), senão o dinossauro fica "agachado" para sempre
+- Cache de sprites: desenhar cada sprite uma vez num canvas pequeno e só copiar com `drawImage` (55 invasores por quadro ficam leves)
 
 **Para aprender nos próximos jogos**
 - Rotação de matrizes e detecção de linhas completas (Tetris)
-- Animação por quadros de sprite (Space Invaders)
 - _(adicione aqui o que cada jogo novo te ensinar)_
 
 ## Ideias para depois
@@ -269,6 +295,8 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Jogo da Velha 4×4, onde o minimax precisa de limite de profundidade
 - Breakout: fases desenhadas em texto, como os sprites (um caractere por tijolo)
 - Breakout: power-up de laser e tijolos indestrutíveis
+- Dino Runner: skins desbloqueáveis com ossos
+- Space Invaders: chefe a cada 5 ondas, tiro duplo como power-up e invasores que mergulham
 - Publicar com GitHub Pages
 
 ---
