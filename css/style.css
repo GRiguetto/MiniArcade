@@ -133,7 +133,9 @@ h1 {
   color: var(--ink);
   cursor: pointer;
   box-shadow: 6px 6px 0 var(--ink);
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
 }
 .cartucho:hover,
 .cartucho:focus-visible {
@@ -443,7 +445,8 @@ footer {
   font-size: var(--fs);
   color: var(--ink);
   background: var(--panel);
-  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.25),
     inset -3px -3px 0 rgba(0, 0, 0, 0.35);
 }
 .mc:hover {
@@ -624,4 +627,99 @@ footer {
 .moldura-v {
   max-width: 340px;
   margin: 0 auto;
+}
+
+/* ===== 5g. DINO RUNNER ===== */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn:disabled:active {
+  transform: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* botões PULAR / AGACHAR: só aparecem em tela de toque */
+.dino-acoes {
+  display: none;
+  gap: 12px;
+  margin-top: 14px;
+}
+.dino-acoes .btn {
+  flex: 1;
+  padding: 18px 10px;
+  font-size: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (pointer: coarse) {
+  .dino-acoes {
+    display: flex;
+  }
+}
+
+/* loja de upgrades */
+.loja {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--screen);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.loja-t {
+  margin: 0 0 12px;
+  font-size: 10px;
+  text-align: center;
+}
+.loja-t b {
+  color: var(--accent);
+}
+.loja .btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 9px;
+  text-align: left;
+}
+.loja .btn:last-child {
+  margin-bottom: 0;
+}
+.loja .btn small {
+  grid-column: 1 / -1;
+  font-size: 8px;
+  opacity: 0.75;
+}
+.loja .btn:not(:disabled):hover {
+  outline: 3px solid var(--accent2);
+  outline-offset: -3px;
+}
+
+/* ===== 5h. SPACE INVADERS ===== */
+/* botões ◀ FOGO ▶: só aparecem em tela de toque */
+.inv-acoes {
+  display: none;
+  gap: 12px;
+  margin-top: 14px;
+}
+.inv-acoes .btn {
+  flex: 1;
+  padding: 18px 10px;
+  font-size: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.inv-acoes #i-fogo {
+  flex: 2;
+}
+@media (pointer: coarse) {
+  .inv-acoes {
+    display: flex;
+  }
 }
