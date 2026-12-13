@@ -133,9 +133,7 @@ h1 {
   color: var(--ink);
   cursor: pointer;
   box-shadow: 6px 6px 0 var(--ink);
-  transition:
-    transform 0.1s,
-    box-shadow 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s;
 }
 .cartucho:hover,
 .cartucho:focus-visible {
@@ -445,8 +443,7 @@ footer {
   font-size: var(--fs);
   color: var(--ink);
   background: var(--panel);
-  box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.25),
     inset -3px -3px 0 rgba(0, 0, 0, 0.35);
 }
 .mc:hover {
