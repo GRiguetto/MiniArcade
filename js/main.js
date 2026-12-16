@@ -70,6 +70,13 @@ const JOGOS = [
     desc: "Defenda a Terra dos invasores.",
     iniciar: iniciarInvaders,
   },
+  {
+    id: "tetris",
+    nome: "TETRIS",
+    icone: sprite("tetris", 6),
+    desc: "Encaixe os blocos.",
+    iniciar: iniciarTetris,
+  },
   
 
 
