@@ -23,6 +23,7 @@
 | <img src="assets/flappy.svg" width="88" alt="Flappy"><br>**Flappy** | Espaço, ↑ ou toque para bater as asas | [`flappy.js`](js/games/flappy.js) | Gravidade e impulso (a velocidade vertical muda a cada quadro), obstáculos gerados por código, moedas e power-ups |
 | <img src="assets/dino.svg" width="88" alt="Dino Runner"><br>**Dino Runner** | Espaço ou ↑ pula (segure = mais alto) · ↓ agacha · toque na tela, ou botões PULAR e AGACHAR · P pausa · L loja · C continua | [`dino.js`](js/games/dino.js) | Colisão com caixa menor que o sprite, obstáculos em 3 alturas, buracos, dia e noite pela pontuação, pulo variável, loja de upgrades salva no `localStorage` |
 | <img src="assets/invaders.svg" width="88" alt="Space Invaders"><br>**Space Invaders** | Setas ou A/D movem · Espaço atira · arrastar o dedo ou ◀ FOGO ▶ · P pausa | [`invaders.js`](js/games/invaders.js) | Sprites com 2 quadros de animação, formação que acelera, bunkers que se desgastam célula a célula, tiros em subpassos, cache de sprites no canvas |
+| <img src="assets/tetris.svg" width="88" alt="Tetris"><br>**Tetris** | ← → move · ↑ ou X gira · Z gira ao contrário · ↓ desce · Espaço queda · C ou Shift guarda · P pausa · botões na tela no celular | [`tetris.js`](js/games/tetris.js) | Rotação de matrizes, _wall kick_, detecção de linhas completas, sorteio em "saco de 7" |
 | <img src="assets/em-breve.svg" width="88" alt="Em breve"><br>_Próximo jogo_ | — | — | — |
 
 ### Power-ups do Breakout
@@ -111,7 +112,8 @@ mini-arcade/
         ├── 2048.js       # iniciar2048(palco)
         ├── flappy.js     # iniciarFlappy(palco)
         ├── dino.js       # iniciarDino(palco) + itens e loja
-        └── invaders.js   # iniciarInvaders(palco) + bunkers destrutíveis
+        ├── invaders.js   # iniciarInvaders(palco) + bunkers destrutíveis
+        └── tetris.js     # iniciarTetris(palco) + rotação e linhas
 ```
 
 ## Como é construído
@@ -220,8 +222,9 @@ A ordem é livre; o que eu estiver com vontade de aprender no momento.
 - [x] Flappy
 - [x] Dino Runner
 - [x] Space Invaders (com bunkers e ondas)
-- [ ] Tetris
-- [ ] ...
+- [x] Tetris
+- [ ] Futebol estilo Nokia (inspirado no _Soccer League_)
+- [ ] Corrida de carro desviando de obstáculos
 
 ## O que estou aprendendo
 
@@ -260,6 +263,10 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Só o invasor mais baixo de cada coluna pode atirar, e às vezes ele mira na nave
 - Tiros em subpassos de 2 px (o mesmo truque do Breakout) para nada ser atravessado
 
+- Rotação de matrizes e detecção de linhas completas (Tetris)
+- "Saco de 7": embaralhar as 7 peças para nenhuma demorar demais a aparecer
+- _Wall kick_ e peça sombra: girar encostado na parede e mostrar onde ela vai cair
+
 **JavaScript**
 - Funções que guardam estado (closures) e devolvem uma função de limpeza
 - Por que remover `addEventListener` ao sair de uma tela
@@ -283,7 +290,6 @@ Este projeto é de estudo pessoal, então o objetivo não é só terminar os jog
 - Cache de sprites: desenhar cada sprite uma vez num canvas pequeno e só copiar com `drawImage` (55 invasores por quadro ficam leves)
 
 **Para aprender nos próximos jogos**
-- Rotação de matrizes e detecção de linhas completas (Tetris)
 - _(adicione aqui o que cada jogo novo te ensinar)_
 
 ## Ideias para depois
