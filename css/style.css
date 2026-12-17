@@ -1,5 +1,3 @@
-/* ===== 1. TEMA (variáveis CSS) =====
-   Claro = paleta “Game Boy”, escuro = neon de fliperama. */
 :root {
   --bg: #c7d9a0;
   --panel: #8bac0f;
@@ -224,6 +222,30 @@ canvas {
   font-size: 9px;
   text-align: center;
   margin-top: 16px;
+}
+
+/* Tetris: tabuleiro mais estreito e botões de toque */
+.moldura-v {
+  width: min(100%, 322px);
+  margin-inline: auto;
+}
+.tetris-acoes {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(100%, 322px);
+  margin: 18px auto 0;
+}
+.tetris-acoes .btn {
+  min-height: 52px;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+@media (pointer: coarse) {
+  .tetris-acoes {
+    display: grid;
+  }
 }
 
 /* D-pad para celular */
@@ -719,4 +741,10 @@ footer {
   .inv-acoes {
     display: flex;
   }
+}
+/* sol / lua ao lado do texto no botão de tema */
+#tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

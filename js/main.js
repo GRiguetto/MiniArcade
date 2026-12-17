@@ -1,3 +1,4 @@
+
 // main.js
 const JOGOS = [
   {
@@ -77,6 +78,9 @@ const JOGOS = [
     desc: "Encaixe os blocos.",
     iniciar: iniciarTetris,
   },
+  
+
+
 ];
 
 const $ = (sel) => document.querySelector(sel);
@@ -112,7 +116,7 @@ function rotear() {
   }
   $("#palco").innerHTML = "";
   const jogo = JOGOS.find(
-    (j) => j.id === location.hash.slice(1) && !j.bloqueado,
+    (j) => j.id === location.hash.slice(1) && !j.bloqueado
   );
   $("#menu").hidden = !!jogo;
   $("#jogo").hidden = !jogo;
@@ -133,7 +137,11 @@ function temaAtual() {
   );
 }
 function atualizarBotaoTema() {
-  $("#tema").textContent = temaAtual() === "dark" ? "☀ CLARO" : "☾ ESCURO";
+  const escuro = temaAtual() === "dark";
+  // o botão mostra o tema para onde vai; currentColor acompanha a cor do texto
+  $("#tema").innerHTML =
+    sprite(escuro ? "sol" : "lua", 2, "currentColor") +
+    (escuro ? "CLARO" : "ESCURO");
 }
 $("#tema").addEventListener("click", () => {
   const novo = temaAtual() === "dark" ? "light" : "dark";
@@ -142,9 +150,10 @@ $("#tema").addEventListener("click", () => {
     localStorage.setItem("arcade:tema", novo);
   } catch (e) {}
   atualizarBotaoTema();
-  document.dispatchEvent(new Event("tema"));
+  document.dispatchEvent(new Event("tema")); 
 });
 atualizarBotaoTema();
 
 montarMenu();
 rotear();
+
