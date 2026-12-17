@@ -65,7 +65,7 @@ function iniciarTetris(palco) {
       <span>LINHAS <b id="t-lin">0</b></span>
       <span>RECORDE <b id="t-rec">0</b></span>
     </div>
-    <div class="moldura moldura-v"><canvas id="t-tela" width="W"height="{H}"></canvas></div>
+    <div class="moldura moldura-v"><canvas id="t-tela" width="${W}" height="${H}"></canvas></div>
     <div class="opcoes" style="margin:12px 0 0"><button class="btn" id="t-pausa">PAUSA</button></div>
     <div class="tetris-acoes">
       <button class="btn" data-a="guardar">GUARDAR</button>
@@ -586,6 +586,8 @@ function iniciarTetris(palco) {
   document.addEventListener("keyup", aoSoltar);
   document.addEventListener("visibilitychange", aoSumir);
   document.addEventListener("tema", lerCores);
+  const soltarTeclas = () => (descendo = false);
+  window.addEventListener("blur", soltarTeclas);
 
   cv.addEventListener("pointerdown", (e) => {
     e.preventDefault();
@@ -637,5 +639,6 @@ function iniciarTetris(palco) {
     document.removeEventListener("keyup", aoSoltar);
     document.removeEventListener("visibilitychange", aoSumir);
     document.removeEventListener("tema", lerCores);
+    window.removeEventListener("blur", soltarTeclas);
   };
 }

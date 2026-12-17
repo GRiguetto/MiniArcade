@@ -77,9 +77,6 @@ const JOGOS = [
     desc: "Encaixe os blocos.",
     iniciar: iniciarTetris,
   },
-  
-
-
 ];
 
 const $ = (sel) => document.querySelector(sel);
@@ -115,7 +112,7 @@ function rotear() {
   }
   $("#palco").innerHTML = "";
   const jogo = JOGOS.find(
-    (j) => j.id === location.hash.slice(1) && !j.bloqueado
+    (j) => j.id === location.hash.slice(1) && !j.bloqueado,
   );
   $("#menu").hidden = !!jogo;
   $("#jogo").hidden = !jogo;
@@ -145,7 +142,7 @@ $("#tema").addEventListener("click", () => {
     localStorage.setItem("arcade:tema", novo);
   } catch (e) {}
   atualizarBotaoTema();
-  document.dispatchEvent(new Event("tema")); 
+  document.dispatchEvent(new Event("tema"));
 });
 atualizarBotaoTema();
 
